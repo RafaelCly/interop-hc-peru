@@ -96,3 +96,71 @@ export async function leerCarnet(codigo: string, publica: CryptoKey): Promise<Le
     return { ok: false, error: "No se pudo leer el código. Vuelva a escanearlo." };
   }
 }
+
+// ---------- Atención registrada sin conexión ----------
+//
+// El médico que atiende en un establecimiento sin internet anota la atención en el lector y la firma con la
+// llave que preparó en su equipo mientras tenía conexión. El resultado ("ATN1.<datos>.<firma>") lo lleva el
+// paciente, que lo importa a su historia cuando tenga internet. Kipu comprueba la firma con la llave pública
+// que ese médico registró y el paciente confirma antes de guardar.
+
+export const PREFIJO_ATENCION = "ATN1";
+export const MAX_CODIGO = 6000;
+
+export interface AtencionFirmada {
+  v: 1;
+  i: string; // identificador único: evita importar dos veces la misma atención
+  k: string; // identificador de la llave (el del médico)
+  m: string; // médico
+  p: string; // CMP
+  e: string; // establecimiento
+  d: string; // DNI del paciente
+  f: string; // fecha y hora (ISO)
+  dx: string; // diagnóstico
+  rx: string[]; // medicamentos indicados
+  ex: string[]; // exámenes indicados
+  nt: string; // indicaciones
+}
+
+export async function firmarAtencion(a: AtencionFirmada, privada: CryptoKey): Promise<string> {
+  const datos = aBase64url(await transformar(texto.encode(JSON.stringify(a)), new CompressionStream("deflate-raw")));
+  const firmado = `${PREFIJO_ATENCION}.${datos}`;
+  const firma = new Uint8Array(await crypto.subtle.sign(FIRMA, privada, texto.encode(firmado)));
+  return `${firmado}.${aBase64url(firma)}`;
+}
+
+export type LecturaAtencion = { ok: true; atencion: AtencionFirmada } | { ok: false; error: string };
+
+/** Lee y comprueba una atención. `clavePara` entrega la llave pública registrada para el identificador `k`. */
+export async function leerAtencion(
+  codigo: string,
+  clavePara: (k: string) => Promise<CryptoKey | null>,
+): Promise<LecturaAtencion> {
+  const partes = codigo.trim().split(".");
+  if (codigo.length > MAX_CODIGO || partes.length !== 3 || partes[0] !== PREFIJO_ATENCION)
+    return { ok: false, error: "Este código no es una atención registrada con Kipu." };
+  try {
+    const a = JSON.parse(
+      lector.decode(await transformar(deBase64url(partes[1]), new DecompressionStream("deflate-raw"))),
+    ) as AtencionFirmada;
+    const forma =
+      a?.v === 1 &&
+      [a.i, a.k, a.m, a.p, a.e, a.d, a.f, a.dx, a.nt].every((x) => typeof x === "string") &&
+      Array.isArray(a.rx) &&
+      Array.isArray(a.ex) &&
+      [...a.rx, ...a.ex].every((x) => typeof x === "string");
+    if (!forma) return { ok: false, error: "El contenido de la atención no es válido." };
+    const clave = await clavePara(a.k);
+    if (!clave) return { ok: false, error: "La llave de este médico no está registrada en Kipu." };
+    const valida = await crypto.subtle.verify(
+      FIRMA,
+      clave,
+      deBase64url(partes[2]),
+      texto.encode(`${partes[0]}.${partes[1]}`),
+    );
+    if (!valida) return { ok: false, error: "La firma no coincide: la atención fue alterada o no la firmó ese médico." };
+    return { ok: true, atencion: a };
+  } catch {
+    return { ok: false, error: "No se pudo leer el código." };
+  }
+}

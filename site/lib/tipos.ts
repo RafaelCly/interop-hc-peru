@@ -117,5 +117,20 @@ export interface Resumen {
   seguridad: AlertaSeguridad[];
   atenciones: Atencion[];
   aportados?: ResultadoAportado[];
+  sinConexion?: AtencionSinConexion[];
   traza: { total: number; sistemas: TrazaSistema[]; examenes: number; traducidos: number };
+}
+
+// Atención que un médico registró sin conexión, firmada, y que el paciente importó y confirmó.
+export interface AtencionSinConexion {
+  id: string;
+  fecha: string;
+  medico: string;
+  cmp: string;
+  establecimiento: string;
+  diagnostico: string;
+  medicamentos: string[];
+  examenes: string[];
+  indicaciones: string;
+  importada: string;
 }

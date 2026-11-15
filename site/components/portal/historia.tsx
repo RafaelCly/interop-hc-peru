@@ -7,6 +7,7 @@ import { btn, panel } from "@/components/ui";
 import { dateOnly, dateTime } from "./shared";
 import { EXAMENES, interpretarResultado } from "@/lib/catalogo-clinico";
 import { AportadosPaciente } from "./aportes";
+import { AtencionesSinConexion } from "./sin-conexion";
 
 type Tab = "resumen" | "atenciones" | "examenes" | "medicamentos" | "informes" | "previos";
 
@@ -465,6 +466,12 @@ export function Historia({ r, paraPaciente = false }: { r: Resumen; paraPaciente
 
       {tab === "atenciones" && (
         <section className={panel}>
+          {(r.sinConexion?.length ?? 0) > 0 && (
+            <div className="mb-5 border-b border-line pb-5">
+              <h3 className="text-lg font-semibold">Registradas sin conexión</h3>
+              <AtencionesSinConexion lista={r.sinConexion ?? []} />
+            </div>
+          )}
           <Filtros buscar={buscar} setBuscar={setBuscar} sede={sede} setSede={setSede} sedes={sedes} />
           <Atenciones lista={atenciones} />
         </section>

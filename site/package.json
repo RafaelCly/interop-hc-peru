@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test:sjl": "node tests-smoke-sjl.cjs",
-    "test:v2": "node tests-v2.cjs && node tests-almacen.cjs"
+    "test:v2": "node tests-v2.cjs && node tests-almacen.cjs && node tests-sin-conexion.cjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.8.0",

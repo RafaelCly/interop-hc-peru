@@ -8,12 +8,12 @@ import {
   FirstAidKit,
   PaperPlaneTilt,
   QrCode,
-  WifiSlash,
   Stethoscope,
   UsersThree,
 } from "@phosphor-icons/react";
 import type { SafeUser, EstadoCita } from "@/lib/server/auth";
 import type { Resumen } from "@/lib/tipos";
+import { PrepararEquipo } from "./sin-conexion";
 import { btn, campo, panel } from "@/components/ui";
 import {
   Shell,
@@ -521,12 +521,7 @@ export function PortalMedico({ user }: { user: SafeUser }) {
                   )}
                 </section>
 
-                <a
-                  href="/leer"
-                  className="flex items-center gap-2 rounded-ctl px-1 py-1.5 text-[0.86rem] text-muted no-underline hover:text-ink"
-                >
-                  <WifiSlash size={17} aria-hidden /> ¿Sin internet? Leer el carné QR del paciente
-                </a>
+                <PrepararEquipo medicoId={user.id} />
               </div>
             </div>
           </>

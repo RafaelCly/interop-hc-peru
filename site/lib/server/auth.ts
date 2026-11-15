@@ -3,7 +3,7 @@ import { createHash, randomBytes, randomInt, scryptSync, timingSafeEqual } from 
 import { cookies } from "next/headers";
 import { PACIENTES } from "@/lib/fhir-server";
 import { ErrorAlmacen, guardarEstado, leerEstado } from "./almacen";
-import type { ResultadoAportado } from "@/lib/tipos";
+import type { ResultadoAportado, AtencionSinConexion } from "@/lib/tipos";
 
 export type Role = "medico" | "paciente";
 export interface DemoUser {
@@ -99,6 +99,9 @@ export interface State {
   firma?: { privada: JsonWebKey; publica: JsonWebKey };
   aportados?: (ResultadoAportado & { patientId: string })[];
   lecturasIA?: LecturaIA[];
+  // Llave pública con que cada médico firma las atenciones que registra sin conexión (la privada queda en su equipo).
+  llavesMedico?: Record<string, { publica: JsonWebKey; creada: string }>;
+  atencionesOffline?: (AtencionSinConexion & { patientId: string })[];
   citas?: Cita[];
   codigosSms?: CodigoSms[];
   sms?: Sms[];

@@ -8,6 +8,7 @@ import { Logo } from "@/components/marca";
 import { BotonTema } from "@/components/tema";
 import { dateOnly, dateTime } from "@/components/portal/shared";
 import { cruzarAlergias } from "@/lib/seguridad";
+import { RegistrarAtencion } from "@/components/registrar-atencion";
 
 const CLAVE_LOCAL = "hcp-clave-emisor";
 interface ClaveGuardada {
@@ -263,7 +264,14 @@ export function LectorCarnet() {
           {lectura.error}
         </p>
       )}
-      {lectura?.ok && <VistaCarnet c={lectura.carnet} vencido={lectura.vencido} />}
+      {lectura?.ok && (
+        <>
+          <VistaCarnet c={lectura.carnet} vencido={lectura.vencido} />
+          <div className="mt-4">
+            <RegistrarAtencion key={lectura.carnet.d + lectura.carnet.g} c={lectura.carnet} />
+          </div>
+        </>
+      )}
       </main>
     </div>
   );

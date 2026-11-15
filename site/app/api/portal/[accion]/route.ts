@@ -25,6 +25,7 @@ import {
 import { clinicalSummary, catalogoExamenes } from "@/lib/server/clinical";
 import { ErrorAlmacen } from "@/lib/server/almacen";
 import { emitirCarnet } from "@/lib/server/carnet-servidor";
+import { prepararLlaveMedico, revisarAtencion, confirmarAtencion, atencionesDe } from "@/lib/server/atencion-offline";
 import { historiaPdf } from "@/lib/server/historia-pdf";
 import { digitalizarResultado, confirmarLectura, descartarLectura, borrarAportado, aportadosDe } from "@/lib/server/digitalizar";
 import type { Clave } from "@/lib/data";
@@ -84,6 +85,7 @@ async function manejarGet(req: NextRequest, c: Contexto) {
     const resumen = clinicalSummary(dni, fuente);
     if (!resumen) return response({ error: "No se encontró la historia del paciente." }, 404);
     resumen.aportados = await aportadosDe(p.id);
+    resumen.sinConexion = await atencionesDe(p.id);
     await registerAccess(u, p.id, true);
     return response({ resumen });
   }
@@ -101,6 +103,7 @@ async function manejarGet(req: NextRequest, c: Contexto) {
     const resumen = clinicalSummary(dni);
     if (!resumen) return response({ error: "No se encontró la historia del paciente." }, 404);
     resumen.aportados = await aportadosDe(p.id);
+    resumen.sinConexion = await atencionesDe(p.id);
     const { bytes, nombre } = await historiaPdf(resumen, {
       nombre: u.nombre,
       rol: u.role,
@@ -212,6 +215,20 @@ async function manejarPost(req: NextRequest, c: Contexto) {
       )
         return bad("Ingrese el DNI y el motivo de la emergencia (mínimo 15 caracteres).");
       return response(await accesoEmergencia(u, body.dni, body.motivo.trim()));
+    }
+    if (action === "llave-medico") {
+      if (u.role !== "medico") return forbidden();
+      return response(await prepararLlaveMedico(u));
+    }
+    if (action === "revisar-atencion") {
+      if (u.role !== "paciente") return forbidden();
+      if (!body || typeof body.codigo !== "string" || body.codigo.length > 6000) return bad("Pegue el código de la atención.");
+      return response({ atencion: await revisarAtencion(u, body.codigo) });
+    }
+    if (action === "confirmar-atencion") {
+      if (u.role !== "paciente") return forbidden();
+      if (!body || typeof body.codigo !== "string" || body.codigo.length > 6000) return bad("Pegue el código de la atención.");
+      return response({ mensaje: await confirmarAtencion(u, body.codigo) });
     }
     if (action === "carnet") {
       if (u.role !== "paciente") return forbidden();

@@ -7,6 +7,7 @@ import {
   ClockCounterClockwise,
   FileText,
   QrCode,
+  WifiSlash,
   ShieldCheck,
   Warning,
 } from "@phosphor-icons/react";
@@ -29,8 +30,9 @@ import {
 } from "./shared";
 import { Historia } from "./historia";
 import { CarnetQR, Digitalizar } from "./aportes";
+import { ImportarAtencion } from "./sin-conexion";
 
-type View = "historia" | "permisos" | "carnet" | "digitalizar" | "auditoria";
+type View = "historia" | "permisos" | "carnet" | "importar" | "digitalizar" | "auditoria";
 interface Consultas {
   accesoPorAtencion: boolean;
   citas: { id: string; hora: string; motivo: string; establecimiento: string; doctor: string }[];
@@ -40,6 +42,7 @@ const TITULOS: Record<View, { t: string; b: string }> = {
   historia: { t: "Mi historia", b: "Tus atenciones, resultados y tratamientos de todos los establecimientos donde te atendiste." },
   permisos: { t: "Autorizaciones", b: "Qué médicos pueden ver tu historia. Puedes retirarle el acceso a cualquiera cuando quieras." },
   carnet: { t: "Carné sin conexión", b: "Tu resumen en un código QR que el médico puede leer aunque no haya internet." },
+  importar: { t: "Importar atención", b: "Si el médico te atendió sin internet, trae a tu historia lo que registró, con su firma." },
   digitalizar: { t: "Agregar un resultado", b: "Pasa a tu historia un resultado que te entregaron en papel." },
   auditoria: { t: "Quién vio mi historia", b: "Cada acceso a tu historia queda registrado: quién, cuándo y para qué." },
 };
@@ -129,6 +132,7 @@ export function PortalPaciente({ user }: { user: SafeUser }) {
     { k: "historia", t: "Mi historia", icono: FileText },
     { k: "permisos", t: "Autorizaciones", icono: ShieldCheck, insignia: pendientes.length + smsActivos.length },
     { k: "carnet", t: "Carné sin conexión", icono: QrCode },
+    { k: "importar", t: "Importar atención", icono: WifiSlash },
     { k: "digitalizar", t: "Agregar resultado", icono: Camera },
     { k: "auditoria", t: "Quién vio mi historia", icono: ClockCounterClockwise },
   ];
@@ -332,6 +336,14 @@ export function PortalPaciente({ user }: { user: SafeUser }) {
         )}
 
         {view === "carnet" && <CarnetQR />}
+        {view === "importar" && (
+          <ImportarAtencion
+            atenciones={historia?.sinConexion ?? []}
+            alCambiar={async () => {
+              await Promise.all([cargar(), recargar()]);
+            }}
+          />
+        )}
         {view === "digitalizar" && (
           <Digitalizar
             aportados={historia?.aportados ?? []}

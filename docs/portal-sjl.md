@@ -103,6 +103,24 @@ Estas credenciales son públicas y no protegen información real.
 | `ANTHROPIC_API_KEY` | Lectura de fotos con IA | El botón «Leer con IA» avisa que no está configurada; no hay ingreso a mano |
 | `QR_FIRMA_JWK` | Clave privada P-256 (JWK) con que se firman los carnés | Se genera una y se guarda en el almacén del portal |
 
+## Atención registrada sin conexión
+
+El carné deja de ser solo de lectura. El médico con conexión pulsa **Preparar este equipo para atender sin internet**
+(portal del médico): Kipu crea un par de llaves ECDSA P-256, guarda la pública junto a su registro y entrega la privada
+al equipo, que la conserva. Después, en `/leer` y sin internet:
+
+1. Lee el carné del paciente (firma verificada en el equipo).
+2. Registra diagnóstico, medicamentos, exámenes e indicaciones. La receta se cruza ahí mismo con las alergias del
+   carné y los exámenes con los ya hechos (reglas fijas de `lib/seguridad.ts`).
+3. Firma la atención y obtiene un código `ATN1.<datos>.<firma>` (también como QR).
+
+El paciente lo importa en **Importar atención**: Kipu comprueba la firma con la llave pública del médico, que el código
+sea para ese paciente y que no esté repetido, le muestra qué se agregaría y solo guarda si confirma. Se rechazan
+códigos alterados, de un médico sin llave registrada, de otro paciente, repetidos o con fecha futura.
+
+**Límite del prototipo:** la llave se emite al pulsar el botón, sin comprobar al médico. En un despliegue real solo
+debería emitirse tras validar al médico contra el CMP. Pruebas: `node tests-sin-conexion.cjs`.
+
 ## Dónde se guarda el estado
 
 Cuentas, sesiones, solicitudes y bitácora se guardan como un único documento JSON (`site/lib/server/almacen.ts`):
