@@ -65,7 +65,7 @@ function Filtros({
 }) {
   return (
     <div className="mb-4 flex flex-wrap gap-2">
-      <label className="relative min-w-[14rem] flex-1">
+      <label className="relative min-w-[min(14rem,100%)] flex-1">
         <span className="sr-only">Buscar</span>
         <MagnifyingGlass size={17} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" aria-hidden />
         <input
@@ -75,9 +75,9 @@ function Filtros({
           onChange={(e) => setBuscar(e.target.value)}
         />
       </label>
-      <label>
+      <label className="w-full min-w-0 sm:w-auto">
         <span className="sr-only">Sede</span>
-        <select className={control} value={sede} onChange={(e) => setSede(e.target.value)}>
+        <select className={`${control} w-full min-w-0 max-w-full sm:w-auto`} value={sede} onChange={(e) => setSede(e.target.value)}>
           <option value="all">Todas las sedes</option>
           {sedes.map((x) => (
             <option key={x} value={x}>

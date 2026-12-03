@@ -203,11 +203,11 @@ export function LectorCarnet() {
                   Cerrar cámara
                 </button>
               ) : (
-                <button type="button" className={btn.primary} onClick={() => void abrirCamara()} disabled={!clave}>
+                <button type="button" className={`${btn.primary} !whitespace-normal`} onClick={() => void abrirCamara()} disabled={!clave}>
                   <Camera size={18} aria-hidden /> Escanear con la cámara
                 </button>
               )}
-              <label className={`${btn.ghost} cursor-pointer ${clave ? "" : "pointer-events-none opacity-50"}`}>
+              <label className={`${btn.ghost} !whitespace-normal cursor-pointer ${clave ? "" : "pointer-events-none opacity-50"}`}>
                 Subir foto del QR
                 <input
                   type="file"
@@ -291,7 +291,7 @@ function VistaCarnet({ c, vencido }: { c: Carnet; vencido: boolean }) {
     ).values(),
   ];
   return (
-    <article className="mt-5 grid gap-4" aria-live="polite">
+    <article className="mt-5 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4" aria-live="polite">
       <div
         role="status"
         className={`rounded-ctl border-2 px-4 py-3 text-sm ${vencido ? "border-warn bg-warn-bg" : "border-ok bg-ok-bg"}`}
@@ -319,7 +319,7 @@ function VistaCarnet({ c, vencido }: { c: Carnet; vencido: boolean }) {
           <p className="mt-1 text-xs">Regla fija sobre los datos del carné. Confírmelo con el paciente antes de indicar.</p>
         </div>
       )}
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-3">
         <section className={`${panel} border-danger-line`}>
           <h3 className="font-bold text-danger">Alergias</h3>
           {c.a.length ? (

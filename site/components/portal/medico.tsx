@@ -534,10 +534,10 @@ export function PortalMedico({ user }: { user: SafeUser }) {
               bajada={paciente ? undefined : "Elige un paciente de tus citas de hoy o uno que te haya dado acceso."}
               acciones={
                 elegibles.length > 0 && (
-                  <label className="flex items-center gap-2 text-[0.88rem] text-muted">
+                  <label className="flex min-w-0 max-w-full items-center gap-2 text-[0.88rem] text-muted">
                     <span className="sr-only sm:not-sr-only">Paciente</span>
                     <select
-                      className="min-h-10 rounded-ctl border border-line bg-surface px-3 text-[0.9rem] text-ink"
+                      className="min-h-10 min-w-0 max-w-full rounded-ctl border border-line bg-surface px-3 text-[0.9rem] text-ink"
                       value={seleccionado}
                       onChange={(e) => e.target.value && void ver(e.target.value)}
                     >
