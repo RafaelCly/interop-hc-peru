@@ -234,8 +234,8 @@ export function PortalMedico({ user }: { user: SafeUser }) {
                 <ErrorBlock mensaje={error} />
               </div>
             )}
-            <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_22rem]">
-              <div className="grid min-w-0 gap-5">
+            <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[minmax(0,1fr)_22rem]">
+              <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5">
                 <section className={panel} aria-labelledby="h-agenda">
                   <h2 id="h-agenda" className="flex items-center gap-2 text-[1.05rem] font-semibold">
                     <CalendarCheck size={19} className="text-accent" aria-hidden /> Citas de hoy
@@ -338,7 +338,7 @@ export function PortalMedico({ user }: { user: SafeUser }) {
                 )}
               </div>
 
-              <div className="grid gap-4">
+              <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4">
                 <Tarjeta icono={ChatCircleText} titulo="Código por SMS" id="h-sms">
                   <p className="mt-1 text-[0.86rem] text-muted">Le llega al celular del paciente y te lo dicta.</p>
                   {!smsAviso ? (

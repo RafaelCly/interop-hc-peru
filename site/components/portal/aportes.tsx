@@ -49,7 +49,7 @@ export function CarnetQR() {
     }
   };
   return (
-    <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <section className={`${panel} grid place-items-center gap-4 py-8 text-center`}>
         {carnet ? (
           <>
@@ -283,7 +283,7 @@ export function Digitalizar({
       </section>
 
       {imagen && (
-        <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
           <section className={panel}>
             <h3 className="font-semibold">Tu foto</h3>
             {/* eslint-disable-next-line @next/next/no-img-element */}

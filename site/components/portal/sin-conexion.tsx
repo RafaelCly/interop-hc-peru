@@ -62,7 +62,7 @@ export function PrepararEquipo({ medicoId }: { medicoId: string }) {
         <p className="mt-3 text-[0.86rem] text-ok">Equipo preparado el {dateTime(llave.guardada)}.</p>
       )}
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        <button type="button" className={`${preparada ? btn.ghost : btn.primary} ${btn.sm}`} onClick={() => void preparar()} disabled={cargando}>
+        <button type="button" className={`${preparada ? btn.ghost : btn.primary} ${btn.sm} !whitespace-normal text-center`} onClick={() => void preparar()} disabled={cargando}>
           {preparada ? "Volver a preparar" : "Preparar este equipo para atender sin internet"}
         </button>
         <a href="/leer" className={`${btn.ghost} ${btn.sm} no-underline`}>
@@ -145,7 +145,7 @@ export function ImportarAtencion({
   };
 
   return (
-    <div className="grid items-start gap-5 lg:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
       <section className={panel}>
         <h2 className="text-[1.05rem] font-semibold">Importar la atención</h2>
         <p className="mt-1 text-[0.9rem] text-muted">

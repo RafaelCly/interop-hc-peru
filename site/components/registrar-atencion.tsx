@@ -188,9 +188,21 @@ export function RegistrarAtencion({ c }: { c: Carnet }) {
               Kipu, en «Importar atención».
             </p>
             <textarea readOnly rows={4} value={salida.codigo} className="rounded-ctl border border-line bg-bg p-3 font-mono text-xs" />
-            <button type="button" className={`${btn.secondary} ${btn.sm} justify-self-start`} onClick={() => void copiar()}>
-              {copiado ? "Copiado" : "Copiar código"}
-            </button>
+            <div className="flex flex-wrap gap-2">
+              <a className={`${btn.primary} ${btn.sm} no-underline`} href={salida.qr} download="atencion-kipu.png">
+                Descargar QR
+              </a>
+              <a
+                className={`${btn.ghost} ${btn.sm} no-underline`}
+                href={`data:text/plain;charset=utf-8,${encodeURIComponent(salida.codigo)}`}
+                download="atencion-kipu.txt"
+              >
+                Descargar código
+              </a>
+              <button type="button" className={`${btn.secondary} ${btn.sm}`} onClick={() => void copiar()}>
+                {copiado ? "Copiado" : "Copiar código"}
+              </button>
+            </div>
           </div>
         </div>
       )}
