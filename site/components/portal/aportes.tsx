@@ -190,6 +190,17 @@ export function Digitalizar({
       setError("No se pudo abrir la imagen.");
     }
   };
+  // Resultados de laboratorio ficticios publicados en /demo, para la demostración.
+  const usarEjemplo = async (n: 1 | 2) => {
+    try {
+      const r = await fetch(`/demo/resultado-ficticio-${n}.png`);
+      if (!r.ok) throw Error();
+      const b = await r.blob();
+      await elegirFoto(new File([b], `resultado-ficticio-${n}.png`, { type: b.type || "image/png" }));
+    } catch {
+      setError("No se pudo cargar el resultado de prueba.");
+    }
+  };
   const leer = async () => {
     if (!imagen) return;
     setError("");
@@ -250,7 +261,7 @@ export function Digitalizar({
           <p className="text-[1.05rem] font-semibold">{imagen ? "Foto lista para leer" : "Fotografía tu resultado"}</p>
           <p className="mt-1 text-[0.9rem] text-muted">
             Kipu lee el examen, el valor, la fecha y el laboratorio. Tú solo confirmas que coincide con tu papel. La
-            foto no se guarda.
+            foto no se guarda. ¿Sin un resultado a mano? Usa uno de prueba (ficticio).
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <label className={`${imagen ? btn.ghost : btn.primary} cursor-pointer`}>
@@ -263,6 +274,16 @@ export function Digitalizar({
                 onChange={(e) => void elegirFoto(e.target.files?.[0])}
               />
             </label>
+            {!imagen && (
+              <>
+                <button type="button" className={`${btn.ghost} ${btn.sm} !whitespace-normal`} onClick={() => void usarEjemplo(1)}>
+                  Resultado de prueba 1
+                </button>
+                <button type="button" className={`${btn.ghost} ${btn.sm} !whitespace-normal`} onClick={() => void usarEjemplo(2)}>
+                  Resultado de prueba 2
+                </button>
+              </>
+            )}
             {imagen && !lectura && (
               <button type="button" className={btn.primary} disabled={leyendo} onClick={() => void leer()}>
                 <Sparkle size={17} weight="fill" aria-hidden /> {leyendo ? "Leyendo…" : "Leer resultado"}
