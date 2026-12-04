@@ -29,7 +29,7 @@ Abrir <http://localhost:3000>: la raíz es el ingreso. La interfaz se presenta c
 | Paciente 2 | DNI 90000002 | `paciente02@demo.sjl.test` | `DemoPaciente2026!` |
 
 Hay 24 cuentas de pacientes: `paciente01` a `paciente24`, con DNI `90000001` a `90000024` y la misma contraseña de
-demostración. El ingreso no muestra ni rellena credenciales: hay que escribirlas.
+demostración. En el ingreso, los botones «Paciente de prueba» y «Médica de prueba» rellenan estos datos.
 Estas credenciales son públicas y no protegen información real.
 
 ## Recorrido para la exposición

@@ -9,6 +9,12 @@ import { BotonTema } from "@/components/tema";
 
 type Role = "medico" | "paciente";
 
+// Cuentas de demostración (datos ficticios, ya publicados en el manual y en las presentaciones).
+const PRUEBA: Record<Role, { documento: string; correo: string; password: string }> = {
+  paciente: { documento: "90000001", correo: "paciente01@demo.sjl.test", password: "DemoPaciente2026!" },
+  medico: { documento: "CMP-DEMO-001", correo: "medico.demo@sjl.test", password: "DemoMedico2026!" },
+};
+
 export function LoginForm({ almacenListo = true }: { almacenListo?: boolean }) {
   const router = useRouter(),
     [role, setRole] = useState<Role>("paciente"),
@@ -21,6 +27,13 @@ export function LoginForm({ almacenListo = true }: { almacenListo?: boolean }) {
     if (r === role) return;
     setRole(r);
     setDocumento("");
+    setError("");
+  };
+  const rellenar = (r: Role) => {
+    setRole(r);
+    setDocumento(PRUEBA[r].documento);
+    setCorreo(PRUEBA[r].correo);
+    setPassword(PRUEBA[r].password);
     setError("");
   };
   const enviar = async (e: FormEvent) => {
@@ -139,6 +152,19 @@ export function LoginForm({ almacenListo = true }: { almacenListo?: boolean }) {
               {!loading && <ArrowRight size={17} weight="bold" aria-hidden />}
             </button>
           </form>
+
+          <div className="mt-6 rounded-card border border-dashed border-line p-4">
+            <p className="text-[0.86rem] font-semibold text-ink">Cuentas de prueba</p>
+            <p className="mt-0.5 text-[0.8rem] text-muted">Datos ficticios para la demostración. Rellena el formulario y pulsa «Ingresar».</p>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              <button type="button" className={`${btn.ghost} ${btn.sm} !whitespace-normal`} onClick={() => rellenar("paciente")}>
+                Paciente de prueba
+              </button>
+              <button type="button" className={`${btn.ghost} ${btn.sm} !whitespace-normal`} onClick={() => rellenar("medico")}>
+                Médica de prueba
+              </button>
+            </div>
+          </div>
 
           {medico && (
             <a
